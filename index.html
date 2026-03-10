@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cosmic Intelligence Nexus</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+color:#00ffcc;
+font-family:Courier New, monospace;
+overflow:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+#header{
+text-align:center;
+padding:20px;
+border-bottom:1px solid #00ffcc;
+}
+
+h1{
+letter-spacing:6px;
+text-shadow:0 0 20px #00ffcc;
+}
+
+#layout{
+display:flex;
+height:75vh;
+}
+
+#sidebar{
+width:260px;
+border-right:1px solid #00ffcc;
+padding:10px;
+overflow:auto;
+}
+
+#content{
+flex:1;
+padding:20px;
+overflow:auto;
+}
+
+.node{
+cursor:pointer;
+padding:6px;
+}
+
+.node:hover{
+background:#00ffcc;
+color:black;
+}
+
+#search{
+width:95%;
+padding:6px;
+margin-bottom:10px;
+background:black;
+border:1px solid #00ffcc;
+color:#00ffcc;
+}
+
+#terminal{
+position:fixed;
+bottom:0;
+width:100%;
+border-top:1px solid #00ffcc;
+padding:8px;
+background:black;
+}
+
+#cmd{
+width:90%;
+background:black;
+border:none;
+color:#00ffcc;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div id="header">
+<h1>COSMIC INTELLIGENCE NEXUS</h1>
+<p>Global Knowledge & Intelligence Interface</p>
+</div>
+
+<div id="layout">
+
+<div id="sidebar">
+
+<input id="search" placeholder="Search knowledge vault">
+
+<div id="topics"></div>
+
+</div>
+
+<div id="content">
+
+<h2>System Initialized</h2>
+
+<p>Welcome to the Cosmic Intelligence Nexus.</p>
+
+<p>This experimental archive collects research on:</p>
+
+<ul>
+<li>secret societies</li>
+<li>historical intelligence programs</li>
+<li>symbolism and hidden history</li>
+<li>global power structures</li>
+</ul>
+
+</div>
+
+</div>
+
+<div id="terminal">
+> <input id="cmd" placeholder="type command (help)">
+</div>
+
+<script>
+
+const database={
+
+"Illuminati":{
+text:"The Bavarian Illuminati was founded in 1776 by Adam Weishaupt. It promoted Enlightenment ideals and later became the subject of numerous conspiracy theories."
+},
+
+"Freemasonry":{
+text:"Freemasonry is a historic fraternal organization built around symbolic rituals and philosophical teachings."
+},
+
+"Area 51":{
+text:"Area 51 is a classified US Air Force testing facility known for experimental aircraft programs."
+},
+
+"MK Ultra":{
+text:"Project MK-Ultra was a CIA program studying mind control techniques during the Cold War."
+},
+
+"Bohemian Grove":{
+text:"A private retreat in California where influential leaders meet annually."
+}
+
+}
+
+
+// LOAD TOPICS
+
+const topics=document.getElementById("topics")
+
+for(let key in database){
+
+let d=document.createElement("div")
+d.className="node"
+d.innerText=key
+d.onclick=()=>openTopic(key)
+
+topics.appendChild(d)
+
+}
+
+
+// OPEN TOPIC
+
+function openTopic(name){
+
+document.getElementById("content").innerHTML=
+"<h2>"+name+"</h2><p>"+database[name].text+"</p>"
+
+}
+
+
+// SEARCH
+
+document.getElementById("search").addEventListener("input",function(){
+
+let q=this.value.toLowerCase()
+
+document.querySelectorAll(".node").forEach(n=>{
+
+n.style.display=n.innerText.toLowerCase().includes(q)?"block":"none"
+
+})
+
+})
+
+
+// TERMINAL
+
+document.getElementById("cmd").addEventListener("keydown",function(e){
+
+if(e.key==="Enter"){
+
+let cmd=this.value.toLowerCase()
+
+if(cmd==="help"){
+alert("commands:\nlist\nopen [topic]\nmap\nabout")
+}
+
+else if(cmd==="list"){
+alert(Object.keys(database).join("\n"))
+}
+
+else if(cmd.startsWith("open ")){
+
+let topic=cmd.replace("open ","")
+
+for(let k in database){
+
+if(k.toLowerCase()==topic){
+openTopic(k)
+return
+}
+
+}
+
+alert("file not found")
+
+}
+
+else if(cmd==="map"){
+
+document.getElementById("content").innerHTML=
+
+"<h2>Global Intelligence Nodes</h2>"+
+"<p>USA – Area 51</p>"+
+"<p>Germany – Bavarian Illuminati</p>"+
+"<p>Global – Freemasonry</p>"
+
+}
+
+else if(cmd==="about"){
+
+document.getElementById("content").innerHTML=
+"<h2>About System</h2><p>This project demonstrates a cyber-style knowledge interface built entirely with HTML, CSS and JavaScript.</p>"
+
+}
+
+this.value=""
+
+}
+
+})
+
+
+// COSMIC STARFIELD
+
+const canvas=document.getElementById("stars")
+const ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+let stars=[]
+
+for(let i=0;i<200;i++){
+
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*2
+})
+
+}
+
+function draw(){
+
+ctx.fillStyle="black"
+ctx.fillRect(0,0,canvas.width,canvas.height)
+
+ctx.fillStyle="#00ffcc"
+
+stars.forEach(s=>{
+
+ctx.fillRect(s.x,s.y,s.size,s.size)
+
+})
+
+}
+
+setInterval(draw,30)
+
+</script>
+
+</body>
+</html>
